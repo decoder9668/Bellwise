@@ -204,7 +204,7 @@ else if(next){let gap=mins(next.start)-cur;$("timerLabel").textContent="TIME UNT
 else{$("timerLabel").textContent="SCHOOL DAY COMPLETE";$("timer").textContent="Done";$("timerSub").textContent="You're all clear. Nice work.";$("progress").style.width="100%";$("nextMinutes").textContent="—";$("nextSubject").textContent="—"}
 }
 function updateRotationSetup(){ $("firstDaySetup").classList.toggle("hidden",rotationConfigured); $("rotationReady").classList.toggle("hidden",!rotationConfigured); $("rotationStatus").textContent=rotationConfigured?"A/B rotation is active. Starting point: "+rotationStartType+" day on "+rotationStart+". Saturdays are skipped; Sundays count.":"A/B rotation will start when you add your first class."; } updateRotationSetup();
-function showTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));["import","builder","manual","manage"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==tab))}
+function showTab(tab){document.querySelectorAll(".tab[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));["import","builder","manual","manage"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==tab))}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 let builderDraft={A:null,B:null};
 function builderConfig(day){return (timetable&&timetable[day])||builderDraft[day]||{count:6,passing:0,start:"08:00",end:"09:20",lunchAfter:2,lunchStart:"12:00",lunchEnd:"12:40",periods:[]}}
