@@ -24,13 +24,6 @@ English Literature,10:00,10:50,Monday
 
 Day can be a weekday name or a number (Sunday = 0 through Saturday = 6). Times may be 24-hour or AM/PM.
 
-## Run it
-Open `index.html` in a modern browser, or enable GitHub Pages:
-1. Open the repository's **Settings**.
-2. Select **Pages**.
-3. Under Build and deployment, choose **Deploy from a branch**.
-4. Select **main** and **/(root)**, then Save.
-5. Open the published Pages URL shown in that section.
 
 ## Calendar notes
 ICS import currently reads individual timed events and uses their weekday/time. It does not yet expand recurring-event rules (RRULE), handle all-day events as class periods, or preserve every provider-specific timezone rule. For best results, export a timetable with explicit events for each school day. Direct URL refresh depends on the calendar host allowing cross-origin browser requests; importing the downloaded .ics file is the reliable fallback.
