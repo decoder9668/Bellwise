@@ -136,6 +136,24 @@ body{color:#f3f7ff}
 </main><div id="toast" class="toast hidden" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
+// Remove the retired A/B-week assignment control if older markup is ever served.
+(function removeLegacyWeekAssignment(){
+  const legacyOptions = new Set(["every week","week a only","week b only","a days only","b days only","a or b week"]);
+  document.querySelectorAll("label").forEach(label=>{
+    const text=(label.textContent||"").trim().toLowerCase();
+    if(text.includes("schedule this class on")){
+      const field=label.closest(".field")||label.parentElement;
+      if(field) field.remove();
+    }
+  });
+  document.querySelectorAll("select").forEach(select=>{
+    const optionTexts=Array.from(select.options||[]).map(o=>(o.textContent||"").trim().toLowerCase());
+    if(optionTexts.some(t=>legacyOptions.has(t))){
+      const field=select.closest(".field")||select.parentElement;
+      if(field) field.remove();
+    }
+  });
+})();
 const subjects={
 "Mathematics":[["Slope","m = (y₂ − y₁) / (x₂ − x₁)","Change in y divided by change in x."],["Quadratic formula","x = (−b ± √(b² − 4ac)) / 2a","For ax² + bx + c = 0."],["Pythagorean theorem","a² + b² = c²","Right triangles only."],["Circle area","A = πr²","r is the radius."]],
 "Chemistry":[["Moles","n = m / M","Mass ÷ molar mass; n in mol."],["Molarity","M = n / V","Moles of solute ÷ liters of solution."],["Ideal gas law","PV = nRT","Use consistent units; R depends on units."],["Density","d = m / V","Mass divided by volume."],["Celsius to Kelvin","K = °C + 273.15","Temperature must be in kelvin for gas laws."]],
