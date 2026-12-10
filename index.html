@@ -142,6 +142,19 @@ body{color:#f3f7ff}
  background-color:#102844!important;
 }
 
+/* Spanish topic accordion cards */
+.spanish-categories{display:grid;gap:9px}
+.spanish-category{border:1px solid #294b70;border-radius:15px;background:linear-gradient(145deg,#102844,#0b1d34);overflow:hidden}
+.spanish-category summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;color:#eaf3ff;font-weight:750;cursor:pointer;user-select:none}
+.spanish-category summary::-webkit-details-marker{display:none}
+.spanish-category summary:after{content:"⌄";font-size:18px;color:#8fb5df;transition:transform .18s ease}
+.spanish-category[open] summary:after{transform:rotate(180deg)}
+.spanish-category summary:hover{background:#173656}
+.spanish-category-count{margin-left:auto;border-radius:20px;padding:2px 9px;background:#1b4778;color:#cfe4ff;font-size:11px}
+.spanish-category-items{display:grid;gap:8px;padding:0 9px 9px}
+.spanish-category-items .formula{margin:0}
+#formulaResults:has(.spanish-category) .formula .eq{font-size:16px}
+
 /* A/B school-day rotation setup */
 #rotationStart,#rotationStartType{background:#102b4a;color:#f4f8ff;border:1px solid #4d86c2;font-weight:700;min-height:44px}\n</style>
 </head>
@@ -282,6 +295,148 @@ subjects["Spanish"].push(
 ["Imperfect -ER/-IR endings","ía, ías, ía, íamos, íais, ían","Often describes habitual or ongoing past actions."],
 ["Direct object pronouns","me, te, lo/la, nos, os, los/las","Replace the direct object of a verb."]
 );
+
+/* Spanish vocabulary is organized by topic; entries are [Spanish, English, usage note]. */
+const spanishLibrary = {
+"Greetings & introductions":[
+["Hola","Hello / Hi","A friendly greeting."],
+["Buenos días","Good morning","Used in the morning."],
+["Buenas tardes","Good afternoon","Used in the afternoon."],
+["Buenas noches","Good evening / Good night","Used in the evening or when saying good night."],
+["¿Cómo estás?","How are you?","Informal singular."],
+["Estoy bien","I am well","A common response."],
+["Mucho gusto","Nice to meet you","Used when meeting someone."],
+["¿Cómo te llamas?","What is your name?","Informal singular."],
+["Me llamo…","My name is…","Use before your name."],
+["Hasta luego","See you later","A common farewell."],
+["Por favor","Please","Polite request."],
+["Gracias / De nada","Thank you / You're welcome","Everyday polite expressions."]
+],
+"Food & drinks":[
+["el agua","water","Often feminine, but uses el in the singular."],
+["la leche","milk","A common drink."],
+["el pan","bread","A common food."],
+["el queso","cheese","Often used in sandwiches."],
+["la manzana","apple","Fruit."],
+["la naranja","orange","Fruit."],
+["el arroz","rice","A common side dish."],
+["el pollo","chicken","Meat."],
+["el pescado","fish","Food."],
+["las verduras","vegetables","Plural form."],
+["la carne","meat","General word for meat."],
+["Tengo hambre","I am hungry","Literally, 'I have hunger.'"],
+["Tengo sed","I am thirsty","Literally, 'I have thirst.'"],
+["Quisiera…","I would like…","Polite way to order."]
+],
+"Clothing & accessories":[
+["la camisa","shirt","Usually a button-up shirt."],
+["la camiseta","T-shirt","Casual shirt."],
+["los pantalones","pants / trousers","Usually plural in Spanish."],
+["los zapatos","shoes","Plural noun."],
+["los calcetines","socks","Plural noun."],
+["el vestido","dress","Clothing."],
+["la falda","skirt","Clothing."],
+["la chaqueta","jacket","Outerwear."],
+["el abrigo","coat","For cold weather."],
+["el sombrero","hat","A hat with a brim."],
+["el cinturón","belt","Accessory."],
+["llevar","to wear / to carry","Meaning depends on context."]
+],
+"Numbers & time":[
+["cero","zero","0"],
+["uno, dos, tres","one, two, three","1, 2, 3"],
+["cuatro, cinco, seis","four, five, six","4, 5, 6"],
+["siete, ocho, nueve","seven, eight, nine","7, 8, 9"],
+["diez","ten","10"],
+["veinte","twenty","20"],
+["cien","one hundred","100"],
+["¿Qué hora es?","What time is it?","Ask for the time."],
+["Es la una","It is one o'clock","Use es for one."],
+["Son las dos","It is two o'clock","Use son for other hours."],
+["hoy / mañana / ayer","today / tomorrow / yesterday","Time words."],
+["la semana","week","Seven days."]
+],
+"School & classroom":[
+["la escuela","school","General word for school."],
+["la clase","class","Can mean class or classroom."],
+["el estudiante / la estudiante","student","The article shows grammatical gender."],
+["el profesor / la profesora","teacher","The article shows grammatical gender."],
+["el libro","book","School supply."],
+["el cuaderno","notebook","For notes."],
+["el lápiz","pencil","School supply."],
+["la tarea","homework","Schoolwork to complete."],
+["el examen","test / exam","Assessment."],
+["la pregunta","question","Useful in class."],
+["la respuesta","answer","Useful in class."],
+["No entiendo","I don't understand","Useful phrase for asking for help."]
+],
+"Family & people":[
+["la madre","mother","Family member."],
+["el padre","father","Family member."],
+["los padres","parents","Can mean mother and father."],
+["el hermano / la hermana","brother / sister","Sibling."],
+["el abuelo / la abuela","grandfather / grandmother","Grandparent."],
+["el hijo / la hija","son / daughter","Child."],
+["la familia","family","Collective noun."],
+["el amigo / la amiga","friend","The ending changes with gender."],
+["el hombre","man","Person."],
+["la mujer","woman","Person."],
+["el niño / la niña","boy / girl","Child."],
+["la persona","person","Always grammatically feminine."]
+],
+"Colors & descriptions":[
+["rojo / roja","red","Adjective changes to match the noun."],
+["azul","blue","Usually same form for masculine and feminine."],
+["verde","green","Usually same form for masculine and feminine."],
+["amarillo / amarilla","yellow","Adjective changes to match the noun."],
+["negro / negra","black","Adjective changes to match the noun."],
+["blanco / blanca","white","Adjective changes to match the noun."],
+["grande","big","Often same form for masculine and feminine."],
+["pequeño / pequeña","small","Adjective changes to match the noun."],
+["bonito / bonita","pretty","Adjective changes to match the noun."],
+["rápido / rápida","fast","Adjective changes to match the noun."],
+["nuevo / nueva","new","Adjective changes to match the noun."],
+[" viejo / vieja","old","Adjective changes to match the noun."]
+],
+"Places & travel":[
+["¿Dónde está…?","Where is…?","Ask where something is."],
+["el baño","bathroom","Useful when traveling."],
+["la estación","station","Train or bus station depending on context."],
+["el aeropuerto","airport","Travel location."],
+["el hotel","hotel","Place to stay."],
+["la tienda","store / shop","Place to buy things."],
+["el restaurante","restaurant","Place to eat."],
+["la calle","street","A road in a town or city."],
+["a la derecha","to the right","Direction."],
+["a la izquierda","to the left","Direction."],
+["todo recto","straight ahead","Direction."],
+["¿Cuánto cuesta?","How much does it cost?","Ask the price."]
+],
+"Everyday verbs & phrases":[
+["ser","to be","Identity, origin, time, and characteristics."],
+["estar","to be","States, conditions, and location."],
+["tener","to have","Also used in expressions like tener hambre."],
+["hacer","to do / to make","Common irregular verb."],
+["ir","to go","Common irregular verb."],
+["querer","to want / to love","Meaning depends on context."],
+["hablar","to speak","Regular -AR verb."],
+["comer","to eat","Regular -ER verb."],
+["vivir","to live","Regular -IR verb."],
+["¿Qué significa…?","What does… mean?","Ask for a definition."],
+["No sé","I don't know","Common response."],
+["Necesito ayuda","I need help","Useful phrase."]
+],
+"Grammar & verb forms":[
+["Ser","soy, eres, es, somos, sois, son","Identity, origin, time, characteristics."],
+["Estar","estoy, estás, está, estamos, estáis, están","State, condition, and location."],
+["Present tense -AR","-o, -as, -a, -amos, -áis, -an","Remove -ar, then add the ending."],
+["Preterite -AR endings","é, aste, ó, amos, asteis, aron","Regular endings for completed past actions."],
+["Preterite -ER/-IR endings","í, iste, ió, imos, isteis, ieron","Regular endings for completed past actions."],
+["Imperfect -AR endings","aba, abas, aba, ábamos, abais, aban","Often describes habitual or ongoing past actions."],
+["Imperfect -ER/-IR endings","ía, ías, ía, íamos, íais, ían","Often describes habitual or ongoing past actions."],
+["Direct object pronouns","me, te, lo/la, nos, os, los/las","Replace the direct object of a verb."]
+]
+};
 subjects["French"].push(
 ["French articles","le, la, l', les","Definite articles: the."],
 ["Indefinite articles","un, une, des","A, an, or some."],
@@ -322,7 +477,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.add("hidden"),2800)}
 function render(){let d=selectedDate, list=dayEvents(d), today=dateKey(d)===dateKey(new Date());$("dayDate").textContent=d.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})+" · "+rotationForDate(d)+" day";$("todayLabel").textContent=today?"YOUR SCHOOL DAY":d.toLocaleDateString([],{weekday:"long"}).toUpperCase();$("classCount").textContent=list.length;$("events").innerHTML=list.length?list.map(e=>{let now=new Date(),cur=now.getHours()*60+now.getMinutes(),start=mins(e.start),end=mins(e.end),active=today&&cur>=start&&cur<end,past=today&&cur>=end;let sub=subjectFor(e);return '<div class="event '+(active?'now ':'')+(past?'past':'')+'"><div class="event-time">'+timeStr(e.start)+'<br><span class="muted">to '+timeStr(e.end)+'</span></div><div class="event-stripe" style="background:'+(sub==="General"?'#91a1b5':sub==="Chemistry"?'#f28a28':'#3479c5')+'"></div><div class="event-info"><strong>'+esc(e.title)+'</strong><small>'+esc(sub)+(e.location?' · '+esc(e.location):'')+'</small></div><span class="tag '+(sub==="Chemistry"?'orange':'')+'">'+(active?'IN CLASS':past?'DONE':'CLASS')+'</span></div>'}).join(""):'<div class="empty">No classes on this day yet.<br>Import a calendar or add a class to build your schedule.</div>';
 let sourceEvents=timetable?[...(timetable.A?.periods||[]),...(timetable.B?.periods||[])].filter(p=>p.title):events;let all=[...new Set(sourceEvents.map(subjectFor))];if(!all.length){$("subjectChips").innerHTML='<div class="muted">Your added classes will appear here.</div>';$("allSubjects").innerHTML='<div class="muted">Import a calendar or add a class to see its essentials.</div>';$("formulas").innerHTML='<div class="muted">Class essentials will appear here once you add or import a class.</div>';}else{if(!all.includes(selectedSubject))selectedSubject=all[0];$("subjectChips").innerHTML=all.map(s=>'<button class="chip '+(s===selectedSubject?'active':'')+'" data-sub="'+esc(s)+'">'+esc(s)+'</button>').join("");$("allSubjects").innerHTML=all.map(s=>'<button class="chip" data-sub="'+esc(s)+'">'+esc(s)+'</button>').join("");document.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{selectedSubject=b.dataset.sub;renderFormulas()});renderFormulas()}updateTimer();$("sourceInfo").textContent=source}
-function renderFormulaItems(list){let q=formulaQuery.trim().toLowerCase(),filtered=list.filter(f=>!q||f.some(v=>String(v).toLowerCase().includes(q)));$("formulaResults").innerHTML=filtered.length?filtered.map(f=>'<div class="formula"><strong>'+esc(f[0])+'</strong><div class="eq">'+esc(f[1])+'</div><small>'+esc(f[2])+'</small></div>').join(""):'<div class="empty">No matching essentials. Try another search.</div>';$("formulaCount").textContent=filtered.length+" of "+list.length+" essentials"}function renderFormulas(){let sourceEvents=timetable?[...(timetable.A?.periods||[]),...(timetable.B?.periods||[])].filter(p=>p.title):events;let available=[...new Set(sourceEvents.map(subjectFor))];if(!available.length){$("formulas").innerHTML='<div class="muted">Class essentials will appear here once you add or import a class.</div>';return}if(!available.includes(selectedSubject))selectedSubject=available[0];let list=subjects[selectedSubject]||subjects.General;formulaQuery="";$("formulas").innerHTML='<div style="font-weight:800;color:#f4f8ff;margin-bottom:8px">'+esc(selectedSubject)+'</div><input id="formulaSearch" type="search" placeholder="Search '+esc(selectedSubject)+' essentials..." aria-label="Search '+esc(selectedSubject)+' class essentials" style="width:100%;margin:0 0 8px"><div id="formulaCount" class="muted" style="font-size:12px;margin-bottom:8px"></div><div id="formulaResults"></div>' ;renderFormulaItems(list);$("formulaSearch").addEventListener("input",e=>{formulaQuery=e.target.value;renderFormulaItems(list)});document.querySelectorAll("#subjectChips [data-sub]").forEach(b=>b.classList.toggle("active",b.dataset.sub===selectedSubject))}
+function renderFormulaItems(list){let q=formulaQuery.trim().toLowerCase(),filtered=list.filter(f=>!q||f.some(v=>String(v).toLowerCase().includes(q)));$("formulaResults").innerHTML=filtered.length?filtered.map(f=>'<div class="formula"><strong>'+esc(f[0])+'</strong><div class="eq">'+esc(f[1])+'</div><small>'+esc(f[2])+'</small></div>').join(""):'<div class="empty">No matching essentials. Try another search.</div>';$("formulaCount").textContent=filtered.length+" of "+list.length+" essentials"}function renderSpanishItems(){let q=formulaQuery.trim().toLowerCase(),groups=Object.entries(spanishLibrary),total=groups.reduce((n,[,items])=>n+items.length,0),shown=0;let html=groups.map(([category,items])=>{let matches=items.filter(f=>!q||f.some(v=>String(v).toLowerCase().includes(q)));shown+=matches.length;if(!matches.length)return "";return '<details class="spanish-category" '+(q?'open':'')+'><summary><span>'+esc(category)+'</span><span class="spanish-category-count">'+matches.length+'</span></summary><div class="spanish-category-items">'+matches.map(f=>'<div class="formula"><strong>'+esc(f[0])+'</strong><div class="eq">'+esc(f[1])+'</div><small>'+esc(f[2])+'</small></div>').join("")+'</div></details>'}).join("");$("formulaResults").innerHTML=html||'<div class="empty">No matching Spanish vocabulary. Try another search.</div>';$("formulaCount").textContent=shown+" of "+total+" Spanish entries"+(q?" matching your search":" across "+groups.length+" categories")}function renderFormulas(){let sourceEvents=timetable?[...(timetable.A?.periods||[]),...(timetable.B?.periods||[])].filter(p=>p.title):events;let available=[...new Set(sourceEvents.map(subjectFor))];if(!available.length){$("formulas").innerHTML='<div class="muted">Class essentials will appear here once you add or import a class.</div>';return}if(!available.includes(selectedSubject))selectedSubject=available[0];formulaQuery="";if(selectedSubject==="Spanish"){$("formulas").innerHTML='<div style="font-weight:800;color:#f4f8ff;margin-bottom:8px">Spanish vocabulary & grammar</div><input id="formulaSearch" type="search" placeholder="Search Spanish words, phrases, or topics..." aria-label="Search Spanish vocabulary and grammar"><div id="formulaCount" class="muted" style="font-size:12px;margin:2px 0 10px"></div><div id="formulaResults" class="spanish-categories"></div>';renderSpanishItems();$("formulaSearch").addEventListener("input",e=>{formulaQuery=e.target.value;renderSpanishItems()})}else{let list=subjects[selectedSubject]||subjects.General;$("formulas").innerHTML='<div style="font-weight:800;color:#f4f8ff;margin-bottom:8px">'+esc(selectedSubject)+'</div><input id="formulaSearch" type="search" placeholder="Search '+esc(selectedSubject)+' essentials..." aria-label="Search '+esc(selectedSubject)+' class essentials" style="width:100%;margin:0 0 8px"><div id="formulaCount" class="muted" style="font-size:12px;margin-bottom:8px"></div><div id="formulaResults"></div>';renderFormulaItems(list);$("formulaSearch").addEventListener("input",e=>{formulaQuery=e.target.value;renderFormulaItems(list)})}document.querySelectorAll("#subjectChips [data-sub]").forEach(b=>b.classList.toggle("active",b.dataset.sub===selectedSubject))}
 function updateTimer(){let now=new Date(),today=dateKey(selectedDate)===dateKey(now),list=dayEvents(now);if(!today){$("timerLabel").textContent="SCHEDULE PREVIEW";$("timer").textContent="—";$("timerSub").textContent="Return to today to see your live timer.";$("progress").style.width="0%";$("nextMinutes").textContent="—";$("nextSubject").textContent="—";return}
 let cur=now.getHours()*60+now.getMinutes(),active=list.find(e=>cur>=mins(e.start)&&cur<mins(e.end)),next=list.find(e=>mins(e.start)>cur);
 if(active){let remain=mins(active.end)-cur,after=list.find(e=>mins(e.start)>=mins(active.end));$("timerLabel").textContent="TIME LEFT IN "+subjectFor(active).toUpperCase();$("timer").textContent=remain+" min";$("timerSub").textContent=active.title+" ends at "+timeStr(active.end)+(after?" · Next: "+after.title:"");let duration=mins(active.end)-mins(active.start);$("progress").style.width=Math.min(100,Math.max(0,(cur-mins(active.start))/duration*100))+"%";$("nextMinutes").textContent=remain;$("nextSubject").textContent=subjectFor(active)}
