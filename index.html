@@ -47,6 +47,44 @@
 .leftcol,.rightcol{min-width:0}
 .rightcol{position:sticky;top:12px}
 }
+
+/* Bellwise dark navy theme */
+:root{
+ --navy:#0b1b35;--blue:#4b91e8;--blue2:#18365d;--orange:#ff9a3d;--orange2:#49301d;
+ --ink:#e8f0fb;--muted:#9db0c9;--line:#29415f;--bg:#071426;--white:#10233d;
+ --green:#39b985;--shadow:0 14px 34px #02091480
+}
+body{background:radial-gradient(ellipse at 50% -18%,#183b68 0%,#0b1d36 43%,#071426 78%);color:var(--ink)}
+.brand h1,.panel h3,.stat strong,.event-time,.formula strong,.daynav button{color:#eaf3ff}
+.brand small,.muted,.date,.event-info small,.field label,.footer{color:#9db0c9}
+.logo{background:#1b4778;color:#fff;box-shadow:0 5px 18px #02091470}
+.hero{background:linear-gradient(125deg,#0d2342 0%,#17477c 68%,#1d5a91 100%);border:1px solid #315c89}
+.clockbox{background:#07182d99;border-color:#47709a}
+.stat,.panel{background:linear-gradient(155deg,#112844,#0d2038);border-color:#29415f}
+.event{background:#102640;border-color:#29415f}
+.event.now{background:#2a2c31;border-color:#d68b42}
+.event.past{opacity:.56}
+.event-stripe{background:linear-gradient(180deg,#5aa4f5,#2866aa)}
+.tag{background:#1b3d65;color:#b8d9ff}
+.tag.orange{background:#49301d;color:#ffc18a}
+.formula{background:#0b1c32;border-color:#29415f}
+.formula .eq{color:#ffad62}
+.chip{background:#102844;color:#c8dcf4;border-color:#34516f}
+.chip.active{background:#347ac4;border-color:#347ac4;color:#fff}
+.tab{background:#193452;color:#b9cce2}
+.tab.active{background:#347ac4;color:#fff}
+.field input,.field select{background:#091a2e;color:#e8f0fb;border-color:#34516f;color-scheme:dark}
+.field input::placeholder{color:#8298b4}
+.filedrop{background:#0b1e35;border-color:#426487;color:#e8f0fb}
+.notice{background:#35291e;border-color:#76502c;color:#ffd2a5}
+.empty{border-color:#3a5574;color:#a9bdd5}
+.daynav button{background:#102844;border-color:#34516f}
+.btn.light{background:#173452;color:#d8e8fb;border-color:#34516f}
+.btn{background:#347ac4;color:#fff}
+.btn.orange{background:#ff9a3d;color:#25170c}
+.toast{background:#1b4778;color:#fff}
+.event.now .tag{background:#49301d;color:#ffc18a}
+
 </style>
 </head>
 <body><main class="app">
