@@ -179,9 +179,108 @@ const subjects={
 "Physical Education":[["Target heart-rate estimate","HRmax ≈ 220 − age","A rough estimate, not a medical measurement."],["Speed","distance / time","Keep units consistent."]],
 "General":[["Study cycle","Preview → Participate → Review","Short, focused review after class improves recall."]]
 };
+
+// Expanded searchable class-essential reference library.
+subjects["Mathematics"].push(
+["Distance formula","d = √((x₂ − x₁)² + (y₂ − y₁)²)","Distance between two points."],
+["Midpoint formula","M = ((x₁+x₂)/2, (y₁+y₂)/2)","Coordinates of the midpoint."],
+["Slope-intercept form","y = mx + b","m is slope; b is the y-intercept."],
+["Point-slope form","y − y₁ = m(x − x₁)","Line through a known point with slope m."],
+["Exponent product rule","aᵐ · aⁿ = aᵐ⁺ⁿ","Add exponents when multiplying like bases."],
+["Exponent quotient rule","aᵐ / aⁿ = aᵐ⁻ⁿ","Subtract exponents when dividing like bases."],
+["Exponent power rule","(aᵐ)ⁿ = aᵐⁿ","Multiply the exponents."],
+["Circle circumference","C = 2πr = πd","Distance around a circle."],
+["Simple interest","I = Prt","P = principal, r = rate, t = time."],
+["Probability","P(A) = favorable outcomes / total outcomes","For equally likely outcomes."]
+);
+subjects["Chemistry"].push(
+["Molar mass","M = mass / moles","Add atomic masses for a formula; units are g/mol."],
+["Particles and moles","N = n × 6.022 × 10²³","Avogadro's number converts moles to particles."],
+["Percent composition","% element = (element mass / compound mass) × 100","Mass percent of an element in a compound."],
+["Dilution","M₁V₁ = M₂V₂","Use when diluting the same solute."],
+["Combined gas law","P₁V₁/T₁ = P₂V₂/T₂","Temperature must be in kelvin."],
+["Boyle's law","P₁V₁ = P₂V₂","At constant temperature and amount of gas."],
+["Charles's law","V₁/T₁ = V₂/T₂","At constant pressure and amount of gas."],
+["Gay-Lussac's law","P₁/T₁ = P₂/T₂","At constant volume and amount of gas."],
+["Heat","q = mcΔT","Specific heat calculations; ΔT is final minus initial."],
+["Percent yield","% yield = (actual / theoretical) × 100","Compare actual product with predicted product."],
+["pH","pH = −log[H⁺]","For aqueous solutions using hydrogen-ion concentration."],
+["Balanced reaction","Atoms of each element are equal on both sides","Change coefficients, never subscripts."]
+);
+subjects["Biology"].push(
+["DNA base pairing","A–T and C–G","Adenine pairs with thymine; cytosine with guanine."],
+["Mitosis","Prophase → Metaphase → Anaphase → Telophase","Produces two genetically similar daughter cells."],
+["Meiosis","Two divisions produce four haploid cells","Reduces chromosome number by half."],
+["Cell theory","Cells are basic units of life","Living things are made of cells; cells come from cells."],
+["Natural selection","Heritable variation + differential reproduction","Traits that improve reproductive success can become more common."],
+["Hardy–Weinberg","p² + 2pq + q² = 1","Allele frequencies: p + q = 1."],
+["Transcription","DNA → RNA","A gene's DNA information is copied into RNA."],
+["Translation","mRNA → protein","Ribosomes read codons to assemble amino acids."]
+);
+subjects["Physics"].push(
+["Acceleration","a = Δv / Δt","Change in velocity divided by time."],
+["Momentum","p = mv","Mass multiplied by velocity."],
+["Work","W = Fd cos θ","Work by a constant force."],
+["Power","P = W / t","Work divided by time."],
+["Gravitational potential energy","PE = mgh","Near Earth's surface."],
+["Wave speed","v = fλ","Frequency multiplied by wavelength."],
+["Ohm's law","V = IR","Voltage equals current times resistance."],
+["Coulomb's law","F = k|q₁q₂|/r²","Magnitude of the force between point charges."]
+);
+subjects["English"].push(
+["Parts of an argument","Claim · Evidence · Warrant","The warrant explains why evidence supports the claim."],
+["Literary devices","Metaphor · Simile · Personification · Symbolism","Ways writers create meaning and imagery."],
+["Sentence types","Simple · Compound · Complex · Compound-complex","Classify by number and type of clauses."],
+["Comma splice","Two independent clauses joined only by a comma","Use a conjunction, a semicolon, or separate sentences."],
+["MLA in-text citation","(Author page)","Use the author's last name and page number when available."],
+["Theme","A central insight about life or human experience","State it as a complete idea, not a one-word topic."]
+);
+subjects["History"].push(
+["Historical sourcing","Author · Audience · Purpose · Context","Evaluate who created a source and why."],
+["Chronology","Order events by date","Use timelines to understand sequence and change."],
+["Continuity and change","What stayed the same and what changed?","Compare conditions across a defined period."],
+["Constitutional principles","Federalism · Checks and balances · Separation of powers","Core structures of the U.S. constitutional system."],
+["Primary vs. secondary sources","Firsthand evidence vs. later interpretation","A source's role depends on the research question."]
+);
+subjects["Geography"].push(
+["Map scale","Map distance : real distance","Convert measurements using the map's stated scale."],
+["Human-environment interaction","Adaptation · Modification · Dependence","Ways people and environments affect one another."],
+["Five themes of geography","Location · Place · Region · Movement · Human-environment interaction","A framework for geographic study."],
+["Relative location","A place's position compared with another place","Describe using nearby landmarks or regions."]
+);
+subjects["Spanish"].push(
+["Preterite -AR endings","é, aste, ó, amos, asteis, aron","Common regular endings for completed past actions."],
+["Preterite -ER/-IR endings","í, iste, ió, imos, isteis, ieron","Common regular endings for completed past actions."],
+["Imperfect -AR endings","aba, abas, aba, ábamos, abais, aban","Often describes habitual or ongoing past actions."],
+["Imperfect -ER/-IR endings","ía, ías, ía, íamos, íais, ían","Often describes habitual or ongoing past actions."],
+["Direct object pronouns","me, te, lo/la, nos, os, los/las","Replace the direct object of a verb."]
+);
+subjects["French"].push(
+["French articles","le, la, l', les","Definite articles: the."],
+["Indefinite articles","un, une, des","A, an, or some."],
+["Passé composé","avoir/être + past participle","A common past tense; agreement rules depend on the auxiliary."],
+["Negation","ne + verb + pas","Standard pattern for saying not."],
+["Adjective agreement","Match gender and number of the noun","Many adjectives change endings."]
+);
+subjects["Computer Science"].push(
+["Binary to decimal","Sum each bit × its place value","Place values increase by powers of two."],
+["Decimal to binary","Repeated division by 2","Read remainders from bottom to top."],
+["Boolean logic","AND · OR · NOT","Basic logical operations."],
+["If statement","if (condition) { action }","Runs code when a condition is true."],
+["Loop","for / while","Repeats instructions while a rule is met."],
+["Big-O notation","O(1), O(n), O(n²)","Describes how algorithm work scales with input size."]
+);
+subjects["Music"].push(
+["Treble clef lines","E – G – B – D – F","Bottom line to top line."],
+["Bass clef lines","G – B – D – F – A","Bottom line to top line."],
+["Bass clef spaces","A – C – E – G","Bottom space to top space."],
+["Key signature","Sharps or flats shown after the clef","Indicates the notes altered throughout a piece."],
+["Intervals","Distance between two pitches","Count letter names and identify the quality."],
+["Time signature","Top number = beats per measure","Bottom number identifies the note value receiving one beat."]
+);
 const keywords={"Mathematics":["math","algebra","geometry","calculus","statistics","precalculus","trigonometry"],"Chemistry":["chem","chemistry","molar","organic chemistry"],"Biology":["biology","bio","anatomy","physiology","life science"],"Physics":["physics","physical science"],"English":["english","literature","writing","composition","grammar","ela"],"History":["history","government","civics","world history","us history"],"Geography":["geography","earth science","social studies"],"Spanish":["spanish","español"],"French":["french","français"],"Computer Science":["computer","coding","programming","computer science","cs"],"Art":["art","drawing","painting"],"Music":["music","band","orchestra","choir","cello"],"Physical Education":["pe","physical education","fitness","gym"]};
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-let timetable=JSON.parse(localStorage.getItem("bellwiseTimetable")||"null"), builderDay="A", events=JSON.parse(localStorage.getItem("bellwiseEvents")||"[]"), specialEvents=JSON.parse(localStorage.getItem("bellwiseSpecialEvents")||"[]"), selectedDate=new Date(), selectedSubject="Mathematics", source=localStorage.getItem("bellwiseSource")||"No calendar imported yet.", calendarUrl=localStorage.getItem("bellwiseUrl")||"";
+let formulaQuery="", timetable=JSON.parse(localStorage.getItem("bellwiseTimetable")||"null"), builderDay="A", events=JSON.parse(localStorage.getItem("bellwiseEvents")||"[]"), specialEvents=JSON.parse(localStorage.getItem("bellwiseSpecialEvents")||"[]"), selectedDate=new Date(), selectedSubject="Mathematics", source=localStorage.getItem("bellwiseSource")||"No calendar imported yet.", calendarUrl=localStorage.getItem("bellwiseUrl")||"";
 let rotationStart=localStorage.getItem("bellwiseRotationStart")||dateKey(new Date()), rotationStartType=localStorage.getItem("bellwiseRotationStartType")||"A", rotationConfigured=localStorage.getItem("bellwiseRotationConfigured")==="true";
 function save(){localStorage.setItem("bellwiseEvents",JSON.stringify(events));localStorage.setItem("bellwiseSource",source);$("sourceInfo").textContent=source}
 function detect(name){let s=(name||"").toLowerCase();for(const [subject,words] of Object.entries(keywords))if(words.some(w=>s.includes(w)))return subject;return "General"}
@@ -196,7 +295,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.add("hidden"),2800)}
 function render(){let d=selectedDate, list=dayEvents(d), today=dateKey(d)===dateKey(new Date());$("dayDate").textContent=d.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})+" · "+rotationForDate(d)+" day";$("todayLabel").textContent=today?"YOUR SCHOOL DAY":d.toLocaleDateString([],{weekday:"long"}).toUpperCase();$("classCount").textContent=list.length;$("events").innerHTML=list.length?list.map(e=>{let now=new Date(),cur=now.getHours()*60+now.getMinutes(),start=mins(e.start),end=mins(e.end),active=today&&cur>=start&&cur<end,past=today&&cur>=end;let sub=subjectFor(e);return '<div class="event '+(active?'now ':'')+(past?'past':'')+'"><div class="event-time">'+timeStr(e.start)+'<br><span class="muted">to '+timeStr(e.end)+'</span></div><div class="event-stripe" style="background:'+(sub==="General"?'#91a1b5':sub==="Chemistry"?'#f28a28':'#3479c5')+'"></div><div class="event-info"><strong>'+esc(e.title)+'</strong><small>'+esc(sub)+(e.location?' · '+esc(e.location):'')+'</small></div><span class="tag '+(sub==="Chemistry"?'orange':'')+'">'+(active?'IN CLASS':past?'DONE':'CLASS')+'</span></div>'}).join(""):'<div class="empty">No classes on this day yet.<br>Import a calendar or add a class to build your schedule.</div>';
 let sourceEvents=timetable?[...(timetable.A?.periods||[]),...(timetable.B?.periods||[])].filter(p=>p.title):events;let all=[...new Set(sourceEvents.map(subjectFor))];if(!all.length){$("subjectChips").innerHTML='<div class="muted">Your added classes will appear here.</div>';$("allSubjects").innerHTML='<div class="muted">Import a calendar or add a class to see its essentials.</div>';$("formulas").innerHTML='<div class="muted">Class essentials will appear here once you add or import a class.</div>';}else{if(!all.includes(selectedSubject))selectedSubject=all[0];$("subjectChips").innerHTML=all.map(s=>'<button class="chip '+(s===selectedSubject?'active':'')+'" data-sub="'+esc(s)+'">'+esc(s)+'</button>').join("");$("allSubjects").innerHTML=all.map(s=>'<button class="chip" data-sub="'+esc(s)+'">'+esc(s)+'</button>').join("");document.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{selectedSubject=b.dataset.sub;renderFormulas()});renderFormulas()}updateTimer();$("sourceInfo").textContent=source}
-function renderFormulas(){let sourceEvents=timetable?[...(timetable.A?.periods||[]),...(timetable.B?.periods||[])].filter(p=>p.title):events;let available=[...new Set(sourceEvents.map(subjectFor))];if(!available.length){$("formulas").innerHTML='<div class="muted">Class essentials will appear here once you add or import a class.</div>';return}if(!available.includes(selectedSubject))selectedSubject=available[0];let list=subjects[selectedSubject]||subjects.General;$("formulas").innerHTML='<div style="font-weight:800;color:#f4f8ff;margin-bottom:2px">'+esc(selectedSubject)+'</div>'+list.map(f=>'<div class="formula"><strong>'+esc(f[0])+'</strong><div class="eq">'+esc(f[1])+'</div><small>'+esc(f[2])+'</small></div>').join("");document.querySelectorAll("#subjectChips [data-sub]").forEach(b=>b.classList.toggle("active",b.dataset.sub===selectedSubject))}
+function renderFormulaItems(list){let q=formulaQuery.trim().toLowerCase(),filtered=list.filter(f=>!q||f.some(v=>String(v).toLowerCase().includes(q)));$("formulaResults").innerHTML=filtered.length?filtered.map(f=>'<div class="formula"><strong>'+esc(f[0])+'</strong><div class="eq">'+esc(f[1])+'</div><small>'+esc(f[2])+'</small></div>').join(""):'<div class="empty">No matching essentials. Try another search.</div>';$("formulaCount").textContent=filtered.length+" of "+list.length+" essentials"}function renderFormulas(){let sourceEvents=timetable?[...(timetable.A?.periods||[]),...(timetable.B?.periods||[])].filter(p=>p.title):events;let available=[...new Set(sourceEvents.map(subjectFor))];if(!available.length){$("formulas").innerHTML='<div class="muted">Class essentials will appear here once you add or import a class.</div>';return}if(!available.includes(selectedSubject))selectedSubject=available[0];let list=subjects[selectedSubject]||subjects.General;formulaQuery="";$("formulas").innerHTML='<div style="font-weight:800;color:#f4f8ff;margin-bottom:8px">'+esc(selectedSubject)+'</div><input id="formulaSearch" type="search" placeholder="Search '+esc(selectedSubject)+' essentials..." aria-label="Search '+esc(selectedSubject)+' class essentials" style="width:100%;margin:0 0 8px"><div id="formulaCount" class="muted" style="font-size:12px;margin-bottom:8px"></div><div id="formulaResults"></div>' ;renderFormulaItems(list);$("formulaSearch").addEventListener("input",e=>{formulaQuery=e.target.value;renderFormulaItems(list)});document.querySelectorAll("#subjectChips [data-sub]").forEach(b=>b.classList.toggle("active",b.dataset.sub===selectedSubject))}
 function updateTimer(){let now=new Date(),today=dateKey(selectedDate)===dateKey(now),list=dayEvents(now);if(!today){$("timerLabel").textContent="SCHEDULE PREVIEW";$("timer").textContent="—";$("timerSub").textContent="Return to today to see your live timer.";$("progress").style.width="0%";$("nextMinutes").textContent="—";$("nextSubject").textContent="—";return}
 let cur=now.getHours()*60+now.getMinutes(),active=list.find(e=>cur>=mins(e.start)&&cur<mins(e.end)),next=list.find(e=>mins(e.start)>cur);
 if(active){let remain=mins(active.end)-cur,after=list.find(e=>mins(e.start)>=mins(active.end));$("timerLabel").textContent="TIME LEFT IN "+subjectFor(active).toUpperCase();$("timer").textContent=remain+" min";$("timerSub").textContent=active.title+" ends at "+timeStr(active.end)+(after?" · Next: "+after.title:"");let duration=mins(active.end)-mins(active.start);$("progress").style.width=Math.min(100,Math.max(0,(cur-mins(active.start))/duration*100))+"%";$("nextMinutes").textContent=remain;$("nextSubject").textContent=subjectFor(active)}
