@@ -1107,6 +1107,177 @@ const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturda
 let formulaQuery="", timetable=JSON.parse(localStorage.getItem("bellwiseTimetable")||"null"), builderDay="A", events=JSON.parse(localStorage.getItem("bellwiseEvents")||"[]"), specialEvents=JSON.parse(localStorage.getItem("bellwiseSpecialEvents")||"[]"), selectedDate=new Date(), selectedSubject="", source=localStorage.getItem("bellwiseSource")||"No calendar imported yet.", calendarUrl=localStorage.getItem("bellwiseUrl")||"";
 let rotationStart=localStorage.getItem("bellwiseRotationStart")||dateKey(new Date()), rotationStartType=localStorage.getItem("bellwiseRotationStartType")||"A", rotationConfigured=localStorage.getItem("bellwiseRotationConfigured")==="true";
 function save(){localStorage.setItem("bellwiseEvents",JSON.stringify(events));localStorage.setItem("bellwiseSource",source);$("sourceInfo").textContent=source}
+
+/* Further expanded class essentials: practical topic references across subjects. */
+subjects["Mathematics"].push(
+["Quadratic discriminant","D = b² − 4ac","D > 0: two real roots; D = 0: one repeated real root; D < 0: two complex roots."],
+["Completing the square","x² + bx = (x + b/2)² − (b/2)²","Create a perfect-square trinomial by adding and subtracting the same value."],
+["Logarithm definition","log_b(x) = y ⇔ bʸ = x","A logarithm asks what exponent produces a value."],
+["Log product rule","log_b(MN) = log_b(M) + log_b(N)","The logarithm of a product becomes a sum."],
+["Log quotient rule","log_b(M/N) = log_b(M) − log_b(N)","The logarithm of a quotient becomes a difference."],
+["Unit circle coordinates","(cos θ, sin θ)","A point on the unit circle gives cosine as x and sine as y."],
+["Sine ratio","sin θ = opposite / hypotenuse","Use in right-triangle trigonometry."],
+["Cosine ratio","cos θ = adjacent / hypotenuse","Use in right-triangle trigonometry."],
+["Tangent ratio","tan θ = opposite / adjacent","Also tan θ = sin θ / cos θ when defined."],
+["Standard deviation","Measure of spread around the mean","A larger standard deviation means data are more spread out."]
+);
+subjects["Chemistry"].push(
+["Significant figures: multiplication","Answer has the fewest significant figures among measured factors","Exact counted numbers do not limit significant figures."],
+["Significant figures: addition","Answer has the fewest decimal places among measured terms","Round only after completing the calculation."],
+["Dimensional analysis","Given × conversion factor(s) = desired unit","Arrange units so unwanted units cancel."],
+["Percent composition by mass","(mass of component / total mass) × 100%","Use the same mass units in numerator and denominator."],
+["Empirical formula","Convert masses to moles, then divide by the smallest","Scale ratios to the nearest whole-number ratio."],
+["Molecular formula","Molecular formula = (empirical formula) × n","n = molar mass / empirical-formula mass."],
+["Net ionic equations","Remove spectator ions from the complete ionic equation","Only species that undergo a change remain."],
+["Oxidation-number rules","Free element = 0; monatomic ion = its charge","The sum of oxidation numbers equals the overall charge."],
+["Dalton's partial-pressure law","Ptotal = P₁ + P₂ + …","For a mixture of nonreacting gases."],
+["Combined stoichiometry workflow","Balance → convert to moles → use mole ratio → convert units","Keep units through each step and identify the limiting reactant when needed."]
+);
+subjects["Biology"].push(
+["Prokaryotic vs. eukaryotic cells","Prokaryotes lack a membrane-bound nucleus; eukaryotes have one","Both have DNA, cytoplasm, ribosomes, and a cell membrane."],
+["Cell membrane","Selectively permeable phospholipid bilayer","Controls movement into and out of the cell."],
+["Diffusion","Net movement from higher to lower concentration","Passive transport does not require cellular energy."],
+["Active transport","Movement using energy, often against a concentration gradient","Membrane proteins help move selected substances."],
+["Cellular respiration stages","Glycolysis → Krebs cycle → electron transport chain","The stages transfer energy from glucose into ATP."],
+["Mendel's law of segregation","Allele pairs separate during gamete formation","Each gamete receives one allele for each gene."],
+["Punnett square","Possible allele combinations of offspring","Use parental gametes to predict genotype probabilities."],
+["Natural selection conditions","Variation · heritability · differential reproductive success","Populations evolve across generations; individuals do not evolve during their lifetime."],
+["Carrying capacity","Largest population an environment can sustain over time","Depends on available resources and environmental conditions."],
+["Immune system overview","Innate defenses + adaptive immune responses","Adaptive immunity includes specialized B cells and T cells."]
+);
+subjects["Physics"].push(
+["Displacement","Δx = xfinal − xinitial","Change in position; direction matters."],
+["Average velocity","vavg = Δx / Δt","Displacement divided by elapsed time."],
+["Kinematic equation","v_f = v_i + at","For constant acceleration."],
+["Kinematic equation","Δx = v_i t + ½at²","For constant acceleration in one dimension."],
+["Kinematic equation","v_f² = v_i² + 2aΔx","Useful when elapsed time is not given."],
+["Friction","f_k = μ_k N","Kinetic friction model; direction opposes sliding."],
+["Centripetal acceleration","a_c = v²/r","Acceleration points toward the center of circular motion."],
+["Refraction","n₁ sin θ₁ = n₂ sin θ₂","Snell's law; angles are measured from the normal."],
+["Electric power","P = IV = I²R = V²/R","For an ideal circuit element."],
+["Density and pressure","ρ = m/V; P = F/A","Density is mass per volume; pressure is force per area."]
+);
+subjects["English"].push(
+["Paragraph structure","Topic sentence → Evidence → Analysis → Link","Build one focused point and explain the evidence."],
+["Narrative point of view","First person · Second person · Third person","Identify who narrates and how much the narrator knows."],
+["Characterization","Direct description and indirect clues","Infer traits from actions, dialogue, thoughts, and reactions."],
+["Foreshadowing","Hints that suggest later events","Explain how an earlier detail prepares the reader."],
+["Dramatic structure","Exposition → Rising action → Climax → Falling action → Resolution","A common framework for analyzing plot."],
+["Parallel structure","Use the same grammatical pattern for related ideas","Parallel wording improves clarity and rhythm."],
+["Semicolon","Independent clause; independent clause","Use between closely related independent clauses."],
+["Colon","Complete clause: explanation or list","The words before a colon should form a complete thought."],
+["Counterclaim and rebuttal","Opposing view → Response supported by reasoning","Represent the opposing view fairly before answering it."],
+["Works Cited basics","Alphabetize entries by the first element","Follow the required citation style and edition."]
+);
+subjects["History"].push(
+["U.S. Constitution: Article I","Legislative branch","Establishes Congress and describes its powers."],
+["U.S. Constitution: Article II","Executive branch","Describes the presidency and executive responsibilities."],
+["U.S. Constitution: Article III","Judicial branch","Establishes the federal judiciary."],
+["Bill of Rights","First ten amendments","Protects key individual liberties and limits government power."],
+["Federalism","Power is divided between national and state governments","Some powers are shared; others are reserved or delegated."],
+["Checks and balances","Each branch has ways to limit the others","Designed to prevent concentration of government power."],
+["Separation of powers","Legislative · Executive · Judicial","Different branches perform distinct constitutional functions."],
+["How a bill becomes law","Introduction → Committee → Floor votes → Other chamber → President","The process can vary; both chambers must pass the same text."],
+["Civic participation","Voting · Public comment · Jury service · Community involvement","People can participate in public life in multiple lawful ways."],
+["Supreme Court precedent","Prior judicial decisions can guide later cases","Courts interpret the Constitution and laws in specific disputes."]
+);
+subjects["Geography"].push(
+["Weather vs. climate","Weather = short-term conditions; climate = long-term patterns","Climate describes typical conditions over many years."],
+["Plate tectonics","Lithospheric plates move over the mantle","Plate interactions shape mountains, earthquakes, and volcanoes."],
+["Rock cycle","Igneous ↔ Sedimentary ↔ Metamorphic","Geologic processes transform rocks over time."],
+["Water cycle","Evaporation → Condensation → Precipitation → Collection","Water continually moves through Earth's systems."],
+["Population pyramid","Graph of population by age and sex","Shape can suggest growth patterns and demographic structure."],
+["Push and pull factors","Conditions that encourage people to leave or move to a place","Examples include conflict, jobs, education, and family ties."],
+["Urbanization","Increasing share of people living in urban areas","Often connected to employment, services, and migration."],
+["Map projections","Every flat map distorts some spatial property","Choose a projection based on the map's purpose."],
+["Renewable resources","Resources replenished naturally on a human timescale","Examples include solar, wind, and sustainably managed biomass."],
+["Latitude and climate","Latitude influences incoming solar energy","Other factors include elevation, ocean currents, and prevailing winds."]
+);
+subjects["Spanish"].push(
+["Present progressive","estar + gerundio","Describes an action in progress; -ando for -AR and -iendo for many -ER/-IR verbs."],
+["Ir a + infinitive","ir + a + infinitive","Common way to express the near future."],
+["Gustar","me gusta / me gustan","The verb agrees with the thing liked, not the person."],
+["Reflexive pronouns","me, te, se, nos, os, se","Used when the subject performs an action on itself."],
+["Indirect object pronouns","me, te, le, nos, os, les","Identify to whom or for whom an action is done."],
+["Ser vs. estar","Ser: identity and characteristics; estar: states and location","Use context to choose the correct form of 'to be.'"],
+["Por vs. para","Por: cause, exchange, route; para: purpose, destination, deadline","These are common patterns, not an exhaustive list."],
+["Adjective agreement","Match most adjectives to noun gender and number","Adjective placement and meaning can vary."],
+["Commands: informal tú","Affirmative tú often uses the él/ella present form","Negative tú commands generally use the present subjunctive."],
+["Comparisons","más/menos … que; tan … como","Compare qualities, quantities, or equality."]
+);
+subjects["French"].push(
+["Aller","vais, vas, va, allons, allez, vont","Common irregular present-tense forms of 'to go.'"],
+["Faire","fais, fais, fait, faisons, faites, font","Common irregular present-tense forms of 'to do/make.'"],
+["Near future","aller + infinitive","Expresses an action that is going to happen."],
+["Passé composé with avoir","avoir + past participle","Most verbs use avoir; past-participle agreement has specific rules."],
+["Passé composé with être","être + past participle","Many movement and reflexive verbs use être; agreement rules apply."],
+["Partitive articles","du, de la, de l', des","Often express an unspecified amount of something."],
+["Possessive adjectives","mon/ma/mes · ton/ta/tes · son/sa/ses","Agree with the noun possessed, not the owner's gender."],
+["Question formation","Est-ce que · inversion · intonation","Three common ways to form questions."],
+["Negation patterns","ne … pas; ne … jamais; ne … plus","The second element usually follows the conjugated verb."],
+["Agreement of adjectives","Many adjectives agree in gender and number","Commonly add -e for feminine and -s for plural, with exceptions."]
+);
+subjects["Computer Science"].push(
+["Data types","Integer · Float · String · Boolean","Choose a type that matches the kind of value being stored."],
+["Array indexing","Many languages start arrays at index 0","An array of length n commonly has indices 0 through n−1."],
+["Function","Named reusable block of code","Inputs are parameters; a returned value is an output."],
+["Debugging workflow","Reproduce → Isolate → Inspect → Fix → Retest","Change one likely cause at a time and verify the result."],
+["Sorting","Arrange values in a defined order","Examples include insertion sort, merge sort, and quicksort."],
+["Searching","Linear search checks items one by one","Binary search requires sorted data and repeatedly halves the search range."],
+["Database primary key","A field that uniquely identifies each record","Primary-key values should be unique and not null."],
+["HTTP request basics","GET retrieves; POST submits data","Actual behavior depends on the API and server design."],
+["Cybersecurity: authentication","Verify identity before granting access","Use unique passwords and multi-factor authentication where available."],
+["Software testing","Unit · Integration · System · Acceptance","Different levels test components and how they work together."]
+);
+subjects["Art"].push(
+["Value scale","Gradual range from light to dark","Use value changes to show form, depth, and contrast."],
+["One-point perspective","Parallel lines recede toward one vanishing point","Useful for scenes viewed straight on."],
+["Two-point perspective","Two vanishing points on the horizon line","Often used to draw the corner of a building."],
+["Warm and cool colors","Warm: reds/oranges/yellows; cool: blues/greens/violets","Color temperature can influence visual mood and depth."],
+["Complementary colors","Opposite colors on the color wheel","They create strong contrast when placed together."],
+["Negative space","The area around and between subjects","Observe empty shapes as carefully as the objects themselves."],
+["Proportion","Relative size of parts within a whole","Compare measurements and relationships before refining details."],
+["Gesture drawing","Quick study of pose, action, and movement","Capture the overall flow before small details."],
+["Art critique","Describe → Analyze → Interpret → Evaluate","Support judgments with visible evidence."],
+["Printmaking basics","Relief · Intaglio · Lithography · Screen printing","Different processes transfer an image from a prepared surface."]
+);
+subjects["Music"].push(
+["Treble clef spaces","F – A – C – E","Bottom space to top space."],
+["Major triad","Root · Major third · Perfect fifth","A common three-note chord built in stacked thirds."],
+["Minor triad","Root · Minor third · Perfect fifth","Differs from a major triad by its third."],
+["Circle of fifths","Key signatures progress by perfect fifths","Useful for key relationships and identifying sharps or flats."],
+["Chromatic scale","Twelve pitch classes per octave in equal temperament","Moves by semitones."],
+["Syncopation","Emphasis on weak beats or offbeats","Creates rhythmic surprise and forward motion."],
+["Articulation","Staccato · Legato · Accent · Tenuto","Describes how notes are attacked and connected."],
+["Tempo markings","Largo · Adagio · Andante · Moderato · Allegro · Presto","Terms indicate approximate speed; context matters."],
+["Transposition","Move music to a different pitch level","Intervals between notes remain consistent."],
+["Ensemble balance","Listen across sections and adjust relative volume","A clear melody should remain audible without overpowering accompaniment."]
+);
+subjects["Physical Education"].push(
+["Fitness components","Cardiorespiratory endurance · Strength · Endurance · Flexibility · Body composition","A broad framework for describing physical fitness."],
+["Warm-up purpose","Gradually prepare muscles and movement patterns","Use easy activity and dynamic movements appropriate to the session."],
+["Cool-down purpose","Transition gradually toward resting activity","Easy movement can help the body settle after exercise."],
+["Overload principle","A training stimulus must be appropriate and progressive","Increase demands gradually while allowing recovery."],
+["Specificity principle","Training adaptations reflect the activity practiced","Choose practice that matches the skill or fitness goal."],
+["Recovery","Rest supports adaptation and learning","Sleep, nutrition, and easier days are part of training."],
+["Teamwork","Communication · Cooperation · Shared responsibility","Effective teams use clear roles and respectful feedback."],
+["Sportsmanship","Respect rules, opponents, teammates, and officials","Compete fairly and respond constructively."],
+["Movement skills","Locomotor · Non-locomotor · Manipulative","Examples include running, balancing, throwing, and catching."],
+["Hydration basics","Fluid needs vary with activity, environment, and individual","Drink regularly and respond to thirst; avoid forcing excessive water."]
+);
+subjects["General"].push(
+["Active recall","Close the notes and retrieve ideas from memory","Practice remembering before checking the material."],
+["Spaced practice","Review material across multiple sessions","Short reviews over time support long-term retention."],
+["Interleaving","Mix related problem types during practice","Practice choosing the right method, not just repeating one pattern."],
+["Cornell notes","Cue column · Notes · Summary","Organize class notes and add a brief summary after class."],
+["Assignment planning","Task → Due date → First step → Checkpoint","Break large assignments into manageable actions."],
+["Source evaluation","Author · Evidence · Date · Purpose · Corroboration","Check reliability before using information in schoolwork."],
+["Presentation structure","Opening → Main points → Evidence → Conclusion","Make the purpose clear and organize ideas logically."],
+["Group project roles","Coordinator · Researcher · Writer · Reviewer · Presenter","Agree on responsibilities and deadlines early."],
+["Exam review cycle","Identify gaps → Practice → Check errors → Revisit","Spend more time on concepts you cannot yet explain or apply."],
+["Academic integrity","Cite sources and distinguish your ideas from others'","Follow your school's rules for collaboration and permitted tools."]
+);
+
 function detect(name){const course=courseMatch(name);if(course)return courseLibrary[course].subject;let s=(name||"").toLowerCase();for(const [subject,words] of Object.entries(keywords))if(words.some(w=>s.includes(w)))return subject;return "General"}
 function subjectFor(e){const course=courseMatch(e.title);if(course)return courseLibrary[course].subject;return e.subject&&e.subject!=="Auto-detect"?e.subject:detect(e.title)}
 function classEssentialsFor(title){const course=courseMatch(title);if(course){const base=subjects[courseLibrary[course].subject]||[];const focused=courseLibrary[course].items||[];return {name:course,subject:courseLibrary[course].subject,items:[...focused,...base.filter(item=>!focused.some(existing=>existing[0]===item[0]))]}}const sourceEvents=timetable?[...(timetable.A?.periods||[]),...(timetable.B?.periods||[])].filter(p=>p.title):events;const entry=sourceEvents.find(e=>e.title===title);const subject=entry&&entry.subject&&entry.subject!=="Auto-detect"?entry.subject:detect(title);return {name:subject,subject,items:subjects[subject]||subjects.General}}
