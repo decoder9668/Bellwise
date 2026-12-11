@@ -303,6 +303,31 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #8fc2ff;out
 .homework-footnote{font-size:11px;color:#9db0c9;margin:13px 2px 0}
 @media(max-width:520px){.homework-backdrop{padding:9px;align-items:end}.homework-dialog{max-height:92vh;padding:17px;border-radius:20px 20px 14px 14px}.homework-form .rowfields{grid-template-columns:1fr}.homework-head h2{font-size:22px}}
 
+
+/* Subtle fade-in transitions for class selection and class reference content */
+@keyframes classFadeIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.essential-grid,
+.essential-list-head,
+.essential-count,
+.essential-content {
+  animation: classFadeIn .28s ease-out both;
+}
+.essential-content .spanish-category-items {
+  animation: classFadeIn .24s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .essential-grid,
+  .essential-list-head,
+  .essential-count,
+  .essential-content,
+  .essential-content .spanish-category-items {
+    animation: none !important;
+  }
+}
+
 </style>
 </head>
 <body><main class="app">
