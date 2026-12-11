@@ -720,9 +720,7 @@ const courseLibrary = {
 "Physical Education":{subject:"Physical Education",aliases:["physical education","pe","gym","fitness","sports"],items:[
 ["Components of fitness","Cardiorespiratory endurance · Strength · Flexibility · Body composition","Common health-related fitness components."],["Training principles","Specificity · Overload · Progression · Recovery","Adapt training gradually and allow recovery."],["Heart-rate zones","Use age- and context-appropriate guidance","Heart-rate estimates are approximate, not a diagnosis."],["Movement skills","Locomotor · Non-locomotor · Manipulative","Broad categories of movement."]]},
 "Health":{subject:"Physical Education",aliases:["health","health science","health education"],items:[
-["Dimensions of health","Physical · Mental · Emotional · Social","Health includes interconnected dimensions."],["Decision-making","Identify · Consider options · Evaluate · Choose · Reflect","A structured approach to everyday decisions."],["Stress management","Sleep · Support · Planning · Relaxation","Healthy strategies can support wellbeing."],["Health literacy","Find · Understand · Evaluate · Use information","Assess health information and its sources."]]}
-};
-
+["Dimensions of health","Physical · Mental · Emotional · Social","Health includes interconnected dimensions."],["Decision-making","Identify · Consider options · Evaluate · Choose · Reflect","A structured approach to everyday decisions."],["Stress management","Sleep · Support · Planning · Relaxation","Healthy strategies can support wellbeing."],["Health literacy","Find · Understand · Evaluate · Use information","Assess health information and its sources."]]} ,
 "AP Physics C":{subject:"Physics",aliases:["ap physics c","ap physics c mechanics","ap physics c electricity and magnetism"],items:[
 ["Kinematics","v = v₀ + at; Δx = v₀t + ½at²","Constant-acceleration motion."],["Newton's laws","ΣF = ma","Analyze forces with free-body diagrams."],["Torque","τ = rF sin θ","Rotational effect of a force."],["Rotational energy","Krot = ½Iω²","I is rotational inertia; ω is angular speed."],["Electric field","E = F/q","Force per unit positive test charge."],["Electric potential","ΔV = ΔU/q","Potential energy change per unit charge."]]},
 "AP English Language":{subject:"English",aliases:["ap english language","ap english language and composition","ap lang"],items:[
@@ -747,6 +745,7 @@ const courseLibrary = {
 ["Passé composé vs. imparfait","Completed event vs. background/habitual past","Choose tense based on the role of the past action."],["Future simple","infinitive + ai, as, a, ons, ez, ont","Common future tense endings."],["Conditional","future stem + imperfect endings","Often expresses hypothetical situations or politeness."],["Subjunctive","que + subjunctive form","Used after certain expressions of doubt, necessity, or emotion."]]},
 "Spanish IV":{subject:"Spanish",aliases:["spanish 4","spanish iv","advanced spanish iv"],items:[
 ["Present subjunctive","Often follows desire, doubt, emotion, or necessity","Use in appropriate dependent clauses."],["Conditional","infinitive + ía, ías, ía, íamos, íais, ían","Expresses what would happen."],["Future tense","infinitive + é, ás, á, emos, éis, án","Expresses what will happen."],["Por vs. para","Cause/means/through vs. destination/purpose/deadline","Use context to choose the preposition."]]}
+};
 
 const courseAliases = Object.entries(courseLibrary).flatMap(([name,info])=>[name,...info.aliases].map(alias=>({name,alias:alias.toLowerCase()}))).sort((a,b)=>b.alias.length-a.alias.length);
 function courseMatch(title){
