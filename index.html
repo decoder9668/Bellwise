@@ -714,7 +714,7 @@ if(check){let item=(homeworkData[homeworkSubject]||[])[Number(check.dataset.home
 });
 
 function render(){let d=selectedDate, list=dayEvents(d), today=dateKey(d)===dateKey(new Date());$("dayDate").textContent=d.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})+" · "+rotationForDate(d)+" day";$("todayLabel").textContent=today?"YOUR SCHOOL DAY":d.toLocaleDateString([],{weekday:"long"}).toUpperCase();$("classCount").textContent=list.length;$("events").innerHTML=list.length?list.map(e=>{let now=new Date(),cur=now.getHours()*60+now.getMinutes(),start=mins(e.start),end=mins(e.end),active=today&&cur>=start&&cur<end,past=today&&cur>=end;let sub=subjectFor(e);return '<div class="event '+(active?'now ':'')+(past?'past':'')+((e.lunch||e.special)?'':' homework-open')+'" '+((e.lunch||e.special)?'':'role="button" tabindex="0" data-homework-subject="'+esc(sub)+'" data-homework-title="'+esc(e.title)+'" aria-label="Open homework for '+esc(sub)+'"')+'><div class="event-time">'+timeStr(e.start)+'<br><span class="muted">to '+timeStr(e.end)+'</span></div><div class="event-stripe" style="background:'+(sub==="General"?'#91a1b5':sub==="Chemistry"?'#f28a28':'#3479c5')+'"></div><div class="event-info"><strong>'+esc(e.title)+'</strong><small>'+esc(sub)+(e.location?' · '+esc(e.location):'')+'</small></div><span class="tag '+(sub==="Chemistry"?'orange':'')+'">'+(active?'IN CLASS':past?'DONE':e.lunch?'BREAK':e.special?'EVENT':'CLASS')+'</span></div>'}).join(""):'<div class="empty">No classes on this day yet.<br>Import a calendar or add a class to build your schedule.</div>';
-$("events").querySelectorAll(".homework-open").forEach(card=>{card.addEventListener("click",()=>openHomework(card.dataset.homeworkSubject,card.dataset.homeworkTitle));});
+$("events").querySelectorAll(".homework-open").forEach(card=>{card.addEventListener("click",()=>{selectedSubject=card.dataset.homeworkSubject;renderFormulas();openHomework(card.dataset.homeworkSubject,card.dataset.homeworkTitle)});});
 let sourceEvents=timetable?[...(timetable.A?.periods||[]),...(timetable.B?.periods||[])].filter(p=>p.title):events;let all=[...new Set(sourceEvents.map(subjectFor))];if(!all.length){$("formulas").innerHTML='<div class="muted">Class essentials will appear here once you add or import a class.</div>';}else{if(!all.includes(selectedSubject))selectedSubject=all[0];renderFormulas()}updateTimer();$("sourceInfo").textContent=source}
 function renderFormulaItems(list){$("formulaResults").innerHTML=list.length?list.map(f=>'<div class="formula"><strong>'+esc(f[0])+'</strong><div class="eq">'+esc(f[1])+'</div><small>'+esc(f[2])+'</small></div>').join(""):'<div class="empty">No class essentials available.</div>';$("formulaCount").textContent=list.length+" essentials"}
 function renderSpanishItems(){let groups=Object.entries(spanishLibrary),total=groups.reduce((n,[,items])=>n+items.length,0);let html=groups.map(([category,items])=>'<details class="spanish-category"><summary><span>'+esc(category)+'</span><span class="spanish-category-count">'+items.length+'</span></summary><div class="spanish-category-items">'+items.map(f=>'<div class="formula"><strong>'+esc(f[0])+'</strong><div class="eq">'+esc(f[1])+'</div><small>'+esc(f[2])+'</small></div>').join("")+'</div></details>').join("");$("formulaResults").innerHTML=html||'<div class="empty">No Spanish vocabulary available.</div>';$("formulaCount").textContent=total+" Spanish entries across "+groups.length+" categories"}
@@ -736,7 +736,7 @@ $("timerSub").textContent=activeClass.title+" ends at "+timeStr(activeClass.end)
 $("progress").style.width=Math.min(100,Math.max(0,(cur-mins(activeClass.start))/duration*100))+"%";
 $("nextMinutes").textContent=remain;
 $("nextSubject").textContent=subjectFor(activeClass);
-if(subjectFor(activeClass)!==selectedSubject){selectedSubject=subjectFor(activeClass);renderFormulas()}
+
 return
 }
 if(nextClass){
@@ -748,7 +748,7 @@ $("timerSub").textContent="Next: "+nextClass.title+" · "+timeStr(nextClass.star
 $("progress").style.width=total?Math.min(100,Math.max(0,elapsed/total*100))+"%":"0%";
 $("nextMinutes").textContent=gap;
 $("nextSubject").textContent=subjectFor(nextClass);
-if(subjectFor(nextClass)!==selectedSubject){selectedSubject=subjectFor(nextClass);renderFormulas()}
+
 return
 }
 $("timerLabel").textContent="SCHOOL DAY COMPLETE";
