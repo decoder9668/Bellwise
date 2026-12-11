@@ -1323,7 +1323,7 @@ $("timer").textContent=remain+" min";
 $("timerSub").textContent=activeClass.title+" ends at "+timeStr(activeClass.end)+(after?" · Next: "+after.title:"");
 $("progress").style.width=Math.min(100,Math.max(0,(cur-mins(activeClass.start))/duration*100))+"%";
 $("nextMinutes").textContent=remain;
-$("nextSubject").textContent=subjectFor(activeClass);
+$("nextSubject").textContent=activeClass.title;
 
 return
 }
@@ -1335,7 +1335,7 @@ $("timer").textContent=gap<60?gap+" min":Math.floor(gap/60)+"h "+String(gap%60).
 $("timerSub").textContent="Next: "+nextClass.title+" · "+timeStr(nextClass.start)+(active?" · "+active.title+" now":"");
 $("progress").style.width=total?Math.min(100,Math.max(0,elapsed/total*100))+"%":"0%";
 $("nextMinutes").textContent=gap;
-$("nextSubject").textContent=subjectFor(nextClass);
+$("nextSubject").textContent=nextClass.title;
 
 return
 }
