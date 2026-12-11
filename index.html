@@ -843,10 +843,10 @@ const available=[...new Set(sourceEvents.map(e=>e.title))];
 if(!available.length){$("formulas").innerHTML='<div class="muted">Class essentials will appear here once you add or import a class.</div>';return}
 if(!available.includes(selectedSubject))selectedSubject=available[0];
 const selected=classEssentialsFor(selectedSubject);
-const options=available.map(name=>'<option value="'+esc(name)+'" '+(name===selectedSubject?'selected':'')+'>'+esc(name)+'</option>').join("");
 const isSpanish=selected.subject==="Spanish"&&selected.name==="Spanish";
-$("formulas").innerHTML='<div class="field" style="margin:0 0 12px"><label for="classEssentialsSelect">Class</label><select id="classEssentialsSelect" aria-label="Choose class essentials">'+options+'</select></div><div style="font-weight:800;color:#f4f8ff;margin-bottom:8px">'+esc(selectedSubject)+'</div><div id="formulaCount" class="muted" style="font-size:12px;margin-bottom:8px"></div><div id="formulaResults" '+(isSpanish?'class="spanish-categories"':'')+'></div>';
-$("classEssentialsSelect").addEventListener("change",e=>{selectedSubject=e.target.value;renderFormulas()});
+const tabs=available.map(name=>'<button type="button" class="chip '+(name===selectedSubject?'active':'')+'" data-essential-class="'+esc(name)+'" aria-pressed="'+(name===selectedSubject?'true':'false')+'">'+esc(name)+'</button>').join("");
+$("formulas").innerHTML='<div class="subjectchips" role="group" aria-label="Choose class essentials" style="margin:0 0 14px">'+tabs+'</div><div style="font-weight:800;color:#f4f8ff;margin-bottom:8px">'+esc(selectedSubject)+'</div><div id="formulaCount" class="muted" style="font-size:12px;margin-bottom:8px"></div><div id="formulaResults" '+(isSpanish?'class="spanish-categories"':'')+'></div>';
+$("formulas").querySelectorAll("[data-essential-class]").forEach(button=>button.addEventListener("click",()=>{selectedSubject=button.dataset.essentialClass;renderFormulas()}));
 if(isSpanish)renderSpanishItems();else renderFormulaItems(selected.items);
 }
 function updateTimer(){
