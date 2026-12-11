@@ -310,6 +310,33 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #8fc2ff;out
 .homework-empty{padding:22px 12px;text-align:center;color:#b8cbe0;border:1px dashed #426487;border-radius:13px}
 .homework-footnote{font-size:11px;color:#9db0c9;margin:13px 2px 0}
 @media(max-width:520px){.homework-backdrop{padding:9px;align-items:end}.homework-dialog{max-height:92vh;padding:17px;border-radius:20px 20px 14px 14px}.homework-form .rowfields{grid-template-columns:1fr}.homework-head h2{font-size:22px}}
+
+/* Dedicated Class Essentials tabs */
+.essential-tabs{
+ display:flex;align-items:stretch;gap:6px;width:100%;max-width:100%;
+ margin:0 0 13px;padding:5px;overflow-x:auto;overflow-y:hidden;
+ border:1px solid #294663;border-radius:14px;background:#091a2d;
+ scrollbar-width:thin;scrollbar-color:#456b92 transparent;
+ -webkit-overflow-scrolling:touch;
+}
+.essential-tab{
+ flex:0 0 auto;min-width:84px;max-width:220px;padding:10px 15px;
+ border:1px solid transparent;border-radius:10px;background:transparent;
+ color:#b7c9df;font-size:13px;font-weight:750;line-height:1.25;
+ white-space:nowrap;text-align:center;transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.essential-tab:hover{background:#173451;color:#f4f8ff}
+.essential-tab.active{
+ background:linear-gradient(135deg,#438bd4,#2d6db0);border-color:#70a9e2;
+ color:#fff;box-shadow:0 4px 12px #02091466;
+}
+.essential-tab:focus-visible{outline:2px solid #9bcaff;outline-offset:2px}
+.essential-heading{font-weight:800;color:#f4f8ff;margin:0 0 8px;font-size:16px}
+@media(max-width:760px){
+ .essential-tabs{gap:5px;padding:4px;margin-bottom:12px}
+ .essential-tab{min-width:78px;padding:10px 13px;font-size:12px}
+}
+
 </style>
 </head>
 <body><main class="app">
@@ -844,8 +871,8 @@ if(!available.length){$("formulas").innerHTML='<div class="muted">Class essentia
 if(!available.includes(selectedSubject))selectedSubject=available[0];
 const selected=classEssentialsFor(selectedSubject);
 const isSpanish=selected.subject==="Spanish"&&selected.name==="Spanish";
-const tabs=available.map(name=>'<button type="button" class="chip '+(name===selectedSubject?'active':'')+'" data-essential-class="'+esc(name)+'" aria-pressed="'+(name===selectedSubject?'true':'false')+'">'+esc(name)+'</button>').join("");
-$("formulas").innerHTML='<div class="subjectchips" role="group" aria-label="Choose class essentials" style="margin:0 0 14px">'+tabs+'</div><div style="font-weight:800;color:#f4f8ff;margin-bottom:8px">'+esc(selectedSubject)+'</div><div id="formulaCount" class="muted" style="font-size:12px;margin-bottom:8px"></div><div id="formulaResults" '+(isSpanish?'class="spanish-categories"':'')+'></div>';
+const tabs=available.map(name=>'<button type="button" class="essential-tab '+(name===selectedSubject?'active':'')+'" data-essential-class="'+esc(name)+'" aria-selected="'+(name===selectedSubject?'true':'false')+'" role="tab">'+esc(name)+'</button>').join("");
+$("formulas").innerHTML='<div class="essential-tabs" role="tablist" aria-label="Classes">'+tabs+'</div><div class="essential-heading">'+esc(selectedSubject)+'</div><div id="formulaCount" class="muted" style="font-size:12px;margin-bottom:8px"></div><div id="formulaResults" '+(isSpanish?'class="spanish-categories"':'')+'></div>';
 $("formulas").querySelectorAll("[data-essential-class]").forEach(button=>button.addEventListener("click",()=>{selectedSubject=button.dataset.essentialClass;renderFormulas()}));
 if(isSpanish)renderSpanishItems();else renderFormulaItems(selected.items);
 }
