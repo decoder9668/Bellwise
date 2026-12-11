@@ -283,10 +283,11 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #8fc2ff;out
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 
+.logo:after{display:none!important}.logo svg{display:block;width:29px;height:29px;overflow:visible}
 </style>
 </head>
 <body><main class="app">
-<header class="top"><div class="brand"><div class="logo">B</div><div><h1>Bellwise</h1><small>Your school day, made smarter.</small></div></div><div class="top-actions"><button class="btn light" id="importTop">＋ Import calendar</button><button class="btn orange" id="addTop">＋ Add class</button></div></header>
+<header class="top"><div class="brand"><div class="logo" aria-label="Bellwise"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8c-2.8 0-5 2.2-5 5v2.2C16.7 17.5 11 25.4 11 37v10l-5 6v3h52v-3l-5-6V37c0-11.6-5.7-19.5-16-21.8V13c0-2.8-2.2-5-5-5Z" fill="#6db5ff"/><path d="M24 58a8 8 0 0 0 16 0" fill="#ff9a3d"/></svg></div><div><h1>Bellwise</h1><small>Your school day, made smarter.</small></div></div><div class="top-actions"><button class="btn light" id="importTop">＋ Import calendar</button><button class="btn orange" id="addTop">＋ Add class</button></div></header>
 <section class="hero"><div><div class="eyebrow" id="todayLabel">YOUR SCHOOL DAY</div><h2 id="greeting">Make every passing period count.</h2><p id="heroMessage">Your schedule and class essentials, together in one place.</p></div><div class="clockbox"><div class="label" id="timerLabel">UP NEXT</div><div class="time" id="timer">--:--</div><div class="sub" id="timerSub">Import a calendar to get started</div><div class="timerbar"><span id="progress"></span></div></div></section>
 <section class="stats"><div class="stat"><div class="k">Classes today</div><strong id="classCount">0</strong></div><div class="stat"><div class="k">Minutes until next class</div><strong id="nextMinutes">—</strong></div><div class="stat"><div class="k">Next subject</div><strong id="nextSubject" style="font-size:18px">—</strong></div></section>
 <div class="layout"><section class="leftcol">
